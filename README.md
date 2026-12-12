@@ -1,37 +1,78 @@
+<p align="center">
+  <img src="AccessMap.Front/assets/images/logo.png" width="260" alt="Logo do AccessMap: um pin coral com o símbolo de acessibilidade sobre um mapa">
+</p>
+
 # ♿ AccessMap
 
 [![Backend](https://github.com/joaovqmartins/AccessMap/actions/workflows/backend.yml/badge.svg)](https://github.com/joaovqmartins/AccessMap/actions/workflows/backend.yml)
 [![App](https://github.com/joaovqmartins/AccessMap/actions/workflows/app.yml/badge.svg)](https://github.com/joaovqmartins/AccessMap/actions/workflows/app.yml)
 [![E2E](https://github.com/joaovqmartins/AccessMap/actions/workflows/e2e.yml/badge.svg)](https://github.com/joaovqmartins/AccessMap/actions/workflows/e2e.yml)
 
-O AccessMap é um aplicativo mobile que permite à comunidade mapear colaborativamente pontos de acessibilidade e barreiras urbanas. 
+O AccessMap é um aplicativo mobile em que a própria comunidade avalia a acessibilidade de estabelecimentos e locais, como restaurantes, lojas, hospitais e escolas. Antes de sair de casa, a pessoa consulta como cada local foi avaliado, característica por característica: rampas e entradas, elevadores, banheiros adaptados, vagas de estacionamento, sinalização, espaço de circulação e atendimento.
 
-O objetivo é fornecer informações reais e atualizadas sobre a acessibilidade dos espaços urbanos, garantindo maior autonomia para pessoas com deficiência ou mobilidade reduzida, além de gerar dados abertos para o embasamento de políticas públicas de inclusão.
+O objetivo é dar mais autonomia a pessoas com deficiência ou mobilidade reduzida, e a quem as acompanha, com informação em que dá para confiar: cada avaliação pesa conforme o histórico de quem avaliou, a comunidade denuncia avaliações falsas e um ADMIN modera o que for sinalizado.
 
-## 🚀 Funcionalidades Principais
-* **Mapeamento Colaborativo:** Reporte de barreiras (ex: calçadas danificadas, ausência de rampas) e pontos de acessibilidade, com anexo de fotos e localização exata.
-* **Confiabilidade das avaliações:** a nota de cada local é uma média ponderada pelo nível de confiança de quem avaliou (conta nova, regular, confiável ou restrita), com limites de frequência, denúncias da comunidade e uma fila de moderação para o ADMIN. As regras, os valores e um exemplo numérico estão em [docs/confiabilidade.md](docs/confiabilidade.md).
-* **Filtros Personalizados:** Filtragem de resultados por tipo de necessidade (mobilidade reduzida, deficiência visual, auditiva, etc.).
-* **Rotas Acessíveis:** Traçado de rotas entre pontos considerando estritamente caminhos adaptados.
+Projeto de extensão do Instituto Infnet (*Projetos supervisionados de desenvolvimento de software, apps, sites ou hardware*), orientado pelo professor Ricardo Frohlich da Silva.
+
+## 📦 Status: entregue em 11/12/2026
+
+| | |
+|---|---|
+| 🎬 Vídeo de demonstração | https://youtube.com/shorts/xsmiu-WxVCc |
+| 🌐 API em produção | https://accessmap-7aow.onrender.com ([verificação de saúde](https://accessmap-7aow.onrender.com/actuator/health/readiness)) |
+| 🗂️ Sprints | [Milestones fechadas](https://github.com/joaovqmartins/AccessMap/milestones?state=closed) |
+
+> [!NOTE]
+> A API roda no plano gratuito do Render, que "dorme" depois de uns 15 minutos sem uso. O primeiro acesso pode levar de 30 segundos a 2 minutos. Quando a verificação de saúde responder `{"status":"UP"}`, ela está pronta.
+
+O app roda pelo **Expo Go** (SDK 58). Para usá-lo com a API de produção, siga a seção [App](#3-app) e coloque `EXPO_PUBLIC_API_URL=https://accessmap-7aow.onrender.com` no `AccessMap.Front/.env.local`.
+
+## 📸 Telas
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/imagens/01-login.jpg" width="190" alt="Tela de login com a logo do AccessMap e campos de telefone e senha"><br><sub>Login por telefone e senha</sub></td>
+    <td align="center" width="25%"><img src="docs/imagens/02-locais-proximos.jpg" width="190" alt="Lista de locais próximos, com nota e características adequadas"><br><sub>Locais próximos, com nota</sub></td>
+    <td align="center" width="25%"><img src="docs/imagens/03-filtro-acessibilidade.jpg" width="190" alt="Lista filtrada por rampas e entradas, mostrando 2 de 20 locais"><br><sub>Filtro por característica</sub></td>
+    <td align="center" width="25%"><img src="docs/imagens/04-detalhes-do-local.jpg" width="190" alt="Detalhes de um local com nota 4,5 e barras por característica"><br><sub>Acessibilidade por característica</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/imagens/05-avaliacao-e-denuncia.jpg" width="190" alt="Avaliação com o selo Avaliador confiável e o formulário de denúncia"><br><sub>Selo de confiança e denúncia</sub></td>
+    <td align="center"><img src="docs/imagens/06-minhas-avaliacoes.jpg" width="190" alt="Tela Minhas avaliações com a avaliação feita pelo usuário"><br><sub>Minhas avaliações</sub></td>
+    <td align="center"><img src="docs/imagens/07-moderacao.jpg" width="190" alt="Fila de moderação do ADMIN com uma avaliação ocultada por denúncias"><br><sub>Moderação (ADMIN)</sub></td>
+    <td></td>
+  </tr>
+</table>
+
+<sub>O login foi capturado num celular Android com o Expo Go. As outras telas são quadros do vídeo de demonstração, com dados de exemplo em Botafogo, no Rio de Janeiro.</sub>
+
+## 🚀 Funcionalidades
+* **Conta:** cadastro e login por telefone e senha, sessão com JWT e refresh token, recuperação de senha por código enviado por e-mail, perfil com necessidades de acessibilidade e exclusão da própria conta.
+* **Busca de locais:** locais próximos pela localização do usuário (Google Places), busca por nome, categorias e alternância entre lista e mapa.
+* **Filtros:** por característica de acessibilidade e pelas necessidades cadastradas no perfil (mobilidade reduzida, deficiência visual, deficiência auditiva e outras).
+* **Avaliações:** nota de 1 a 5 e cada característica marcada como adequada, inadequada ou inexistente; uma avaliação por pessoa e por local, com edição, exclusão e a tela "Minhas avaliações".
+* **Confiabilidade:** a nota do local é uma média ponderada pelo nível de confiança de quem avaliou (conta nova, regular, confiável ou restrita), com limites de frequência, denúncias da comunidade e uma fila de moderação para o ADMIN. As regras, os valores e um exemplo numérico estão em [docs/confiabilidade.md](docs/confiabilidade.md).
+* **Privacidade e acessibilidade:** a API pública não mostra quem avaliou nem a necessidade declarada (LGPD), e o próprio app foi auditado segundo o WCAG 2.1 AA ([docs/acessibilidade/auditoria.md](docs/acessibilidade/auditoria.md)).
 
 ## 🛠️ Tecnologias e Arquitetura
 
 O projeto adota uma arquitetura RESTful com separação clara de responsabilidades:
 
 **Back-end**
-* Java 17+ com Spring Boot
-* PostgreSQL + PostGIS (via Hibernate Spatial) para dados geoespaciais
-* Spring Security + JWT para autenticação
+* Java 17 com Spring Boot 4.1, organizado por funcionalidade (`identity`, `place`, `review`, `auth`, `notification`)
+* PostgreSQL 16, com o esquema versionado pelo Flyway
+* Spring Security + JWT (com refresh token) para autenticação
 * Swagger/OpenAPI para documentação
-* JUnit e Mockito para testes automatizados
+* JUnit 5, Mockito e Testcontainers para testes automatizados
 
 **Front-end (Mobile)**
-* React Native com Expo (Aplicativo Mobile)
-* Jest para testes
+* React Native 0.88 com Expo SDK 58, Expo Router e TypeScript
+* Google Places API (New) para os locais e `react-native-maps` para o mapa
+* Jest e Testing Library para testes unitários; Playwright com axe-core para os testes e2e
 
 **DevOps & CI/CD**
-* Git & GitHub Actions
-* Deploy contínuo no Render (API), com banco no Neon e e-mail pelo Brevo
+* Git & GitHub Actions (backend, app e e2e)
+* Deploy no Render (API), com banco no Neon e e-mail pelo Brevo
 
 ## 🧑‍💻 Ambiente de desenvolvimento
 
@@ -192,10 +233,10 @@ A Home mostra os locais por perto em **lista** (padrão) ou **mapa**:
 - **Localização no celular**: o app pede permissão na Home. No Expo Go o celular precisa estar na mesma rede Wi-Fi do computador; o endereço da API é descoberto pelo IP do Metro, sem configurar nada (veja o `AccessMap.Front/.env.example`).
 
 ## 👥 Equipe Desenvolvedora
-* João Victor Martins
+* João Victor Martins Pinheiro (líder)
+* Gabriel Freitas Maurity
+* Gabriel Rezende Gomes
 * Gustavo Borges Hertz
-* Gabriel Maurity
-* Gabriel Rezende
 
 ---
 
@@ -305,8 +346,13 @@ Nunca faça push direto na branch `main`. Todo código deve ser integrado via Pu
 
 ---
 
-## 🚦 Próximos Passos (Em Desenvolvimento)
+## 🔭 Trabalhos futuros
 
-1. Estruturação do repositório base.
-2. Definição e documentação dos contratos de API (Endpoints).
-3. Configuração do banco de dados geoespacial.
+O que ficou fora da entrega, para uma próxima versão:
+
+1. Rotas acessíveis entre dois pontos.
+2. Fotos anexadas às avaliações.
+3. Histórico das ações de moderação, com o ADMIN responsável ([#130](https://github.com/joaovqmartins/AccessMap/issues/130), com o desenho já planejado).
+4. Build instalável (APK) e publicação nas lojas, com o ícone e a tela de abertura feitos a partir da logo.
+5. Versão web publicada, com mapa (o `react-native-maps` não roda no navegador).
+6. Hospedagem paga, para a API não "dormir" sem uso.
